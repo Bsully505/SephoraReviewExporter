@@ -1,0 +1,21 @@
+services:
+  app:
+    container_name: python_app_container       # Easy reference name
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: python_app:latest                   # Tags your image
+    working_dir: /app                          # Sets working directory inside container
+    command: /bin/bash                         # Default command (can be overridden)
+    environment:                               # Useful for debugging or config
+      - PYTHONUNBUFFERED=1
+      - ENV=development
+    ports:                                     # Port mapping
+      - "8000:8000"
+    volumes:                                   # Live code sync (optional)
+      - .:/app
+    restart: unless-stopped                    # Auto-restart unless manually stopped
+    tty: true                                  # Keeps container open for shell access
+    stdin_open: true                           # Enables interactive input
+    env_file:                                 # Load environment variables from file
+      - .env
